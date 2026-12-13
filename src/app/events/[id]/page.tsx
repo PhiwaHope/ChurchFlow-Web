@@ -66,16 +66,24 @@ export default async function EventDetailsPage({
     0,
   );
   const totalCosts = expenses.reduce((sum, t) => sum + t.amount, 0);
-  const net = totalContributed - totalCosts;
   const going = event.contributions.length;
   const expected = going * event.contributionAmount;
 
   return (
     <RequireAuth>
-      <div className="min-h-screen bg-white px-8 py-6">
-        {/* Top row: Back on the left, stats centered, Edit on the right */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 items-center gap-4 mb-6">
-          <div>
+      <div className="min-h-screen bg-white px-4 sm:px-8 py-6">
+        {/* Mobile: stats on the first row, then Back (left) and Edit (right)
+            share the second row. Desktop (lg): Back | stats | Edit. */}
+        <div className="grid grid-cols-2 lg:grid-cols-[1fr_auto_1fr] items-center gap-4 mb-6">
+          <div className="col-span-2 order-1 lg:col-span-1 lg:order-2 flex justify-center">
+            <EventStats
+              contributed={totalContributed}
+              expected={expected}
+              costs={totalCosts}
+            />
+          </div>
+
+          <div className="order-2 lg:order-1">
             <Link
               href="/events"
               className="inline-flex items-center gap-2 border border-navy/40 text-navy font-semibold px-6 py-2 rounded-full hover:bg-gray-50"
@@ -84,15 +92,7 @@ export default async function EventDetailsPage({
             </Link>
           </div>
 
-          <div className="flex justify-center">
-            <EventStats
-              contributed={totalContributed}
-              expected={expected}
-              costs={totalCosts}
-            />
-          </div>
-
-          <div className="flex justify-end">
+          <div className="order-3 flex justify-end">
             <AddEventForm event={event} />
           </div>
         </div>
@@ -101,11 +101,9 @@ export default async function EventDetailsPage({
 
         {/* Two columns on wide screens, stacked on phones (Attendees first) */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Left: Attendees, takes 2 of 3 columns */}
-          <div className="lg:col-span-2 bg-white rounded-xl shadow-lg p-6">
+          <div className="lg:col-span-2 bg-white rounded-xl shadow-lg p-4 sm:p-6 min-w-0">
             <h2 className="text-xl font-bold text-navy mb-4">Attendees</h2>
 
-            {/* Treasurer only: searching here is how you record a payment */}
             <div className="mb-4">
               <MemberSearch
                 eventId={event.eventId}
@@ -120,8 +118,7 @@ export default async function EventDetailsPage({
             />
           </div>
 
-          {/* Right: Expenses */}
-          <div className="lg:col-span-1">
+          <div className="lg:col-span-1 min-w-0">
             <ExpensesCard
               eventId={event.eventId}
               eventName={event.name}

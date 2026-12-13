@@ -62,7 +62,7 @@ export default function RecordPaymentForm({
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
       <form
         onSubmit={handleSubmit}
-        className="bg-white rounded-xl p-6 w-full max-w-md flex flex-col gap-4"
+        className="bg-white rounded-xl p-6 w-full max-w-md mx-4 max-h-[90vh] overflow-y-auto flex flex-col gap-4"
       >
         <h2 className="text-lg font-semibold text-gray-900">Record Payment</h2>
         <input

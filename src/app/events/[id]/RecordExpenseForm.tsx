@@ -64,7 +64,7 @@ export default function RecordExpenseForm({
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
       <form
         onSubmit={handleSubmit}
-        className="bg-white rounded-xl p-6 w-full max-w-md flex flex-col gap-4"
+        className="bg-white rounded-xl p-6 w-full max-w-md mx-4 max-h-[90vh] overflow-y-auto flex flex-col gap-4"
       >
         <h2 className="text-lg font-semibold text-900 text-black">
           Record Expense

@@ -54,12 +54,12 @@ export default function EventsGrid({ events }: { events: Event[] }) {
           placeholder="Search event..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="flex-1 border border-navy/40 rounded-lg px-4 py-2 text-sm text-black"
+          className="flex-1 min-w-0 border border-navy/40 rounded-lg px-4 py-2 text-sm"
         />
         <select
           value={status}
           onChange={(e) => setStatus(e.target.value)}
-          className="border border-navy/40 rounded-lg px-3 py-2 text-sm text-navy"
+          className="shrink-0 border border-navy/40 rounded-lg px-3 py-2 text-sm text-navy"
         >
           <option value="All">All Events</option>
           <option value="Accepted">Accepted</option>

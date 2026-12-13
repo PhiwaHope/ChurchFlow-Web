@@ -52,7 +52,7 @@ export default function EventHero({ event }: { event: Event }) {
       </div>
 
       {/* Details */}
-      <div className="flex-1 p-6 flex flex-col gap-4">
+      <div className="flex-1 p-4 sm:p-6 flex flex-col gap-4">
         <div>
           <h1 className="text-3xl font-bold text-navy">{event.name}</h1>
           <span

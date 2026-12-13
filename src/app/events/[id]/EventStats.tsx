@@ -12,14 +12,16 @@ export default function EventStats({ contributed, expected, costs }: Props) {
   ];
 
   return (
-    <div className="flex bg-navy text-white rounded-xl px-2 py-3 shadow-lg">
+    <div className="flex w-full lg:w-auto bg-navy text-white rounded-xl py-3 shadow-lg">
       {stats.map((s, i) => (
         <div
           key={s.label}
-          className={`px-8 text-center ${i > 0 ? "border-l border-white/30" : ""}`}
+          className={`flex-1 lg:flex-none px-2 sm:px-6 lg:px-8 text-center ${
+            i > 0 ? "border-l border-white/30" : ""
+          }`}
         >
-          <p className="text-xs">{s.label}</p>
-          <p className="text-xl font-bold">{s.value}</p>
+          <p className="text-[11px] sm:text-xs">{s.label}</p>
+          <p className="text-base sm:text-xl font-bold">{s.value}</p>
         </div>
       ))}
     </div>
